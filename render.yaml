@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: bale-channel-reposter
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot_webhook.py
+    healthCheckPath: /health
+    envVars:
+      - key: BALE_BOT_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        generateValue: true

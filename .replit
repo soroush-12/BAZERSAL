@@ -1,3 +1,0 @@
-run = "python bot_webhook.py"
-entrypoint = "bot_webhook.py"
-modules = ["python-3.11"]

@@ -452,7 +452,7 @@ class Reposter:
 
         async def receive_webhook(request: web.Request):
             supplied_secret = request.match_info.get("secret", "")
-            if not hmac.compare_digest(supplied_secret, self.webhook_secret):
+            if not hmac.compare_digest(supplied_secret.rstrip("&"), self.webhook_secret):
                 return web.Response(status=404, text="Not found")
 
             try:

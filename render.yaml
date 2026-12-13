@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: bale-copy-bot
+    runtime: python
+    plan: starter
+    region: frankfurt
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --workers 1 --threads 4 --timeout 120 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: BALE_TOKEN
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: DB_PATH
+        value: /var/data/bale_copy_bot.sqlite3
+    disk:
+      name: bale-copy-bot-data
+      mountPath: /var/data
+      sizeGB: 1
